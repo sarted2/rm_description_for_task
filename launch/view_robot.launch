@@ -1,0 +1,15 @@
+<launch>
+    <arg name="package_name" default="rm_description" />
+
+    <arg name="model_file" default="sentry.urdf.xacro" />
+    
+    <arg name="rviz_config" default="$(find rm_description)/launch/view_robot.rviz" />
+
+    <param name="robot_description" command="$(find xacro)/xacro '$(find rm_description)/urdf/sentry/$(arg model_file)' use_simulation:=false" />
+
+    <node name="joint_state_publisher_gui" pkg="joint_state_publisher_gui" type="joint_state_publisher_gui" />
+
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+
+    <node name="rviz" pkg="rviz" type="rviz" args="-d $(arg rviz_config)" required="true" />
+</launch>
